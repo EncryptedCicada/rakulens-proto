@@ -80,9 +80,14 @@ During negotiation an `ErrorMessage` fails only that negotiation; outside it, it
 ## Using it
 
 ```sh
-# in rakulens or rakulens-android
-git -c protocol.file.allow=always submodule add ../rakulens-proto rakulens-proto
+# add to rakulens (host) or rakulens-android (app)
+git submodule add git@github.com:EncryptedCicada/rakulens-proto.git rakulens-proto
+
+# after cloning either app
 git submodule update --init
+
+# pick up a newer protocol revision
+git -C rakulens-proto pull && git add rakulens-proto
 ```
 
-`protocol.file.allow=always` is needed while the repositories are local-only (git blocks file:// submodules by default). Once they have a remote, point the submodule URL at it.
+Each app pins the protocol revision it was built and tested against; bump the submodule in both when the schema or vectors change.
