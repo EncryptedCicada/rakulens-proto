@@ -172,6 +172,11 @@ message CommitRequest {
 
 message CommitAck {
   FormatProposal committed = 1;
+  // Clockwise rotation (0/90/180/270) the host should apply to decoded frames
+  // for an upright picture: sensor orientation combined with how the phone was
+  // held when the stream was committed. Fixed for the stream; frames are sent
+  // as the sensor delivers them. The host may override it (user choice).
+  uint32 rotation_degrees = 2;
 }
 
 message StreamStart {}

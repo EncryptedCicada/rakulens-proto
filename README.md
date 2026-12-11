@@ -63,7 +63,7 @@ Receivers reassemble fragments until `END_OF_FRAME`. After a `seq` gap or `DISCO
 host → Hello                       (host always speaks first)
 phone → Hello, CameraList, CapabilityList
 host → ProbeRequest  ⇄  phone → ProbeResponse   (accept / counter-offer / impossible)
-host → CommitRequest →  phone → CommitAck       (camera + encoder ready)
+host → CommitRequest →  phone → CommitAck       (camera + encoder ready; rotation to display upright)
 host → StreamStart   →  phone streams media
 host → StreamStop
 both → Ping / Pong every second; ErrorMessage on failure
